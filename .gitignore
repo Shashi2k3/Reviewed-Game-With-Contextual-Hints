@@ -1,0 +1,8 @@
+node_modules/
+dist/
+run/
+attempts/
+.DS_Store
+*.docx
+*.mp4
+*.mov
