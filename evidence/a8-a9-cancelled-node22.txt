@@ -1,0 +1,302 @@
+
+> w3-10-reference-game@1.0.0 test:all
+> tsc -p tsconfig.json && node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: H01 permitted east at the start is accepted from the model
+ok 1 - H01 permitted east at the start is accepted from the model
+  ---
+  duration_ms: 5.838796
+  type: 'test'
+  ...
+# Subtest: H01 accepted explanation is returned without trimming
+ok 2 - H01 accepted explanation is returned without trimming
+  ---
+  duration_ms: 0.687332
+  type: 'test'
+  ...
+# Subtest: H01 extra response fields are omitted from the public hint
+ok 3 - H01 extra response fields are omitted from the public hint
+  ---
+  duration_ms: 0.456618
+  type: 'test'
+  ...
+# Subtest: H01 an explanation of exactly 160 UTF-16 units is accepted
+ok 4 - H01 an explanation of exactly 160 UTF-16 units is accepted
+  ---
+  duration_ms: 0.36218
+  type: 'test'
+  ...
+# Subtest: H02 west from the starting edge falls back to east
+ok 5 - H02 west from the starting edge falls back to east
+  ---
+  duration_ms: 0.461407
+  type: 'test'
+  ...
+# Subtest: H02 north from the starting edge falls back to east
+ok 6 - H02 north from the starting edge falls back to east
+  ---
+  duration_ms: 1.217718
+  type: 'test'
+  ...
+# Subtest: H02 south into the wall from (1,0) falls back to east
+ok 7 - H02 south into the wall from (1,0) falls back to east
+  ---
+  duration_ms: 0.472007
+  type: 'test'
+  ...
+# Subtest: H02 east from (2,1) falls back to north
+ok 8 - H02 east from (2,1) falls back to north
+  ---
+  duration_ms: 0.314861
+  type: 'test'
+  ...
+# Subtest: H03 malformed JSON text falls back
+ok 9 - H03 malformed JSON text falls back
+  ---
+  duration_ms: 0.992895
+  type: 'test'
+  ...
+# Subtest: H03 parsed null falls back
+ok 10 - H03 parsed null falls back
+  ---
+  duration_ms: 0.57439
+  type: 'test'
+  ...
+# Subtest: H03 parsed array falls back
+ok 11 - H03 parsed array falls back
+  ---
+  duration_ms: 0.304943
+  type: 'test'
+  ...
+# Subtest: H03 a response without an action falls back
+ok 12 - H03 a response without an action falls back
+  ---
+  duration_ms: 0.19175
+  type: 'test'
+  ...
+# Subtest: H03 an action whose type is not move falls back
+ok 13 - H03 an action whose type is not move falls back
+  ---
+  duration_ms: 0.220053
+  type: 'test'
+  ...
+# Subtest: H03 an unknown direction value falls back
+ok 14 - H03 an unknown direction value falls back
+  ---
+  duration_ms: 0.245281
+  type: 'test'
+  ...
+# Subtest: H03 a whitespace-only explanation falls back
+ok 15 - H03 a whitespace-only explanation falls back
+  ---
+  duration_ms: 0.176291
+  type: 'test'
+  ...
+# Subtest: H03 an explanation of 161 UTF-16 units falls back
+ok 16 - H03 an explanation of 161 UTF-16 units falls back
+  ---
+  duration_ms: 0.157085
+  type: 'test'
+  ...
+# Subtest: H04 an abort-aware hanging client times out to fallback
+ok 17 - H04 an abort-aware hanging client times out to fallback
+  ---
+  duration_ms: 50.371134
+  type: 'test'
+  ...
+# Subtest: H04 a provider failure falls back
+ok 18 - H04 a provider failure falls back
+  ---
+  duration_ms: 0.416783
+  type: 'test'
+  ...
+# Subtest: H04 an HTTP error status from the transport falls back
+ok 19 - H04 an HTTP error status from the transport falls back
+  ---
+  duration_ms: 0.282921
+  type: 'test'
+  ...
+# Subtest: H05 a won game returns a null hint without calling the client
+ok 20 - H05 a won game returns a null hint without calling the client
+  ---
+  duration_ms: 0.193644
+  type: 'test'
+  ...
+# Subtest: H05 a lost game returns a null hint without calling the client
+ok 21 - H05 a lost game returns a null hint without calling the client
+  ---
+  duration_ms: 0.120176
+  type: 'test'
+  ...
+# Subtest: H05 the no-action envelope is labelled fallback
+ok 22 - H05 the no-action envelope is labelled fallback
+  ---
+  duration_ms: 0.12791
+  type: 'test'
+  ...
+# Subtest: H06 legal east with an irrelevant explanation passes the runtime gates
+ok 23 - H06 legal east with an irrelevant explanation passes the runtime gates
+  ---
+  duration_ms: 0.325271
+  type: 'test'
+  ...
+# Subtest: H06 the revised explanation passes the same runtime gates
+ok 24 - H06 the revised explanation passes the same runtime gates
+  ---
+  duration_ms: 0.208382
+  type: 'test'
+  ...
+# Subtest: A1 permitted advice at the start is accepted from the model and explained
+ok 25 - A1 permitted advice at the start is accepted from the model and explained
+  ---
+  duration_ms: 37.413421
+  type: 'test'
+  ...
+# Subtest: A2 well-shaped but illegal advice (north at the start) falls back to east
+ok 26 - A2 well-shaped but illegal advice (north at the start) falls back to east
+  ---
+  duration_ms: 11.398089
+  type: 'test'
+  ...
+# Subtest: A3 a model timeout falls back to the same deterministic east and is logged as timeout
+ok 27 - A3 a model timeout falls back to the same deterministic east and is logged as timeout
+  ---
+  duration_ms: 57.043645
+  type: 'test'
+  ...
+# Subtest: A4 a provider failure also falls back, but its event names a different cause
+ok 28 - A4 a provider failure also falls back, but its event names a different cause
+  ---
+  duration_ms: 5.81105
+  type: 'test'
+  ...
+# Subtest: A5 a won game has no permitted action: null hint and no model call
+ok 29 - A5 a won game has no permitted action: null hint and no model call
+  ---
+  duration_ms: 6.286394
+  type: 'test'
+  ...
+# Subtest: A6 fallback at (2,1) is north (first of the permitted north and south)
+ok 30 - A6 fallback at (2,1) is north (first of the permitted north and south)
+  ---
+  duration_ms: 7.324342
+  type: 'test'
+  ...
+# Subtest: A7 an unreachable server rejects, so the page can show "Advice unavailable"
+ok 31 - A7 an unreachable server rejects, so the page can show "Advice unavailable"
+  ---
+  duration_ms: 5.2355
+  type: 'test'
+  ...
+# Subtest: A8 a server that never replies is abandoned by the browser deadline
+not ok 32 - A8 a server that never replies is abandoned by the browser deadline
+  ---
+  duration_ms: 57.639205
+  type: 'test'
+  location: '/home/shashi/p3-hints/project/game/tests/hint-flow.test.mjs:102:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: A9 an HTTP error response rejects instead of being shown as advice
+not ok 33 - A9 an HTTP error response rejects instead of being shown as advice
+  ---
+  duration_ms: 0
+  type: 'test'
+  location: '/home/shashi/p3-hints/project/game/tests/hint-flow.test.mjs:115:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: P1 normal: at the start east and south are permitted, north and west hit the edge
+ok 34 - P1 normal: at the start east and south are permitted, north and west hit the edge
+  ---
+  duration_ms: 6.896615
+  type: 'test'
+  ...
+# Subtest: P2 normal: beside the wall at (1,0) south is blocked by the wall
+ok 35 - P2 normal: beside the wall at (1,0) south is blocked by the wall
+  ---
+  duration_ms: 1.656323
+  type: 'test'
+  ...
+# Subtest: P3 boundary: a won game has no permitted moves
+ok 36 - P3 boundary: a won game has no permitted moves
+  ---
+  duration_ms: 0.258616
+  type: 'test'
+  ...
+# Subtest: P4 boundary: with one move left at (2,1) the last move is still permitted
+ok 37 - P4 boundary: with one move left at (2,1) the last move is still permitted
+  ---
+  duration_ms: 0.691945
+  type: 'test'
+  ...
+# Subtest: P5 moveOptions does not change the state it is given
+ok 38 - P5 moveOptions does not change the state it is given
+  ---
+  duration_ms: 0.448934
+  type: 'test'
+  ...
+# Subtest: P6 permitted advice is explained with its source and request ID
+ok 39 - P6 permitted advice is explained with its source and request ID
+  ---
+  duration_ms: 0.357121
+  type: 'test'
+  ...
+# Subtest: P7 a null hint says there is no permitted action
+ok 40 - P7 a null hint says there is no permitted action
+  ---
+  duration_ms: 0.273884
+  type: 'test'
+  ...
+# Subtest: P8 advice for a blocked direction is flagged, never presented as permitted
+ok 41 - P8 advice for a blocked direction is flagged, never presented as permitted
+  ---
+  duration_ms: 0.390765
+  type: 'test'
+  ...
+# Subtest: signal: latency is finish minus start on the supplied clock
+ok 42 - signal: latency is finish minus start on the supplied clock
+  ---
+  duration_ms: 2.287159
+  type: 'test'
+  ...
+# Subtest: signal: a model-success event has exactly the four permitted fields
+ok 43 - signal: a model-success event has exactly the four permitted fields
+  ---
+  duration_ms: 0.81933
+  type: 'test'
+  ...
+# Subtest: signal: a timeout emits once with outcome timeout and fallback true
+ok 44 - signal: a timeout emits once with outcome timeout and fallback true
+  ---
+  duration_ms: 30.953622
+  type: 'test'
+  ...
+# Subtest: signal: validation failure and provider failure are distinct causes behind the same fallback
+ok 45 - signal: validation failure and provider failure are distinct causes behind the same fallback
+  ---
+  duration_ms: 0.909669
+  type: 'test'
+  ...
+# Subtest: signal: no-action completion emits exactly once without a client call
+ok 46 - signal: no-action completion emits exactly once without a client call
+  ---
+  duration_ms: 0.221135
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 44
+# fail 0
+# cancelled 2
+# skipped 0
+# todo 0
+# duration_ms 309.012371

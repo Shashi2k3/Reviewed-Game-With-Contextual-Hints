@@ -104,11 +104,18 @@ test('A8 a server that never replies is abandoned by the browser deadline', asyn
   const hungFetch = (_url, init) => new Promise((_resolve, reject) => {
     init.signal.addEventListener('abort', () => reject(init.signal.reason));
   });
+  // AbortSignal.timeout uses an unref'd timer in Node: with nothing else pending, Node 22 ended the
+  // test file before the abort fired and cancelled A8/A9. This ref'd timer keeps the test alive.
+  const keepAlive = setTimeout(() => {}, 1000);
   const started = Date.now();
-  await assert.rejects(
-    askForHint({ boardId: 'reference', state: initialState(), stateVersion: 0 }, { fetchImpl: hungFetch, timeoutMs: 30 }),
-    (error) => error.name === 'TimeoutError',
-  );
+  try {
+    await assert.rejects(
+      askForHint({ boardId: 'reference', state: initialState(), stateVersion: 0 }, { fetchImpl: hungFetch, timeoutMs: 30 }),
+      (error) => error.name === 'TimeoutError',
+    );
+  } finally {
+    clearTimeout(keepAlive);
+  }
   assert.ok(Date.now() - started < 1000, 'gave up near the 30 ms deadline');
 });
 
